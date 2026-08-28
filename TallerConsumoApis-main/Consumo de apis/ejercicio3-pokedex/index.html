@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokédex | PokéAPI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="wrap">
+    <div class="pokeball-icon"></div>
+    <h1>Pokédex</h1>
+    <p class="lead">Busca un pokémon por nombre o número.</p>
+
+    <form id="searchForm" class="search-form">
+      <input type="text" id="pokemonInput" placeholder="Ej: pikachu, 25, charizard..." autocomplete="off" required>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="quick-picks">
+      <button type="button" class="chip" data-pokemon="pikachu">Pikachu</button>
+      <button type="button" class="chip" data-pokemon="charizard">Charizard</button>
+      <button type="button" class="chip" data-pokemon="mewtwo">Mewtwo</button>
+      <button type="button" class="chip" data-pokemon="gengar">Gengar</button>
+    </div>
+
+    <p id="statusMsg" class="status-msg"></p>
+
+    <section id="card" class="card hidden">
+      <div class="card-header">
+        <span id="pokeNumber" class="poke-number"></span>
+        <h2 id="pokeName"></h2>
+        <div id="pokeTypes" class="types"></div>
+      </div>
+
+      <img id="pokeImg" class="poke-img" src="" alt="">
+
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">Altura</span>
+          <span id="pokeHeight" class="stat-value"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Peso</span>
+          <span id="pokeWeight" class="stat-value"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Exp. base</span>
+          <span id="pokeExp" class="stat-value"></span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Habilidades</h3>
+        <div id="pokeAbilities" class="pill-list"></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Estadísticas de poder</h3>
+        <div id="pokeStats" class="power-stats"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

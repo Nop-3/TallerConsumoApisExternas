@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería de Imágenes | JSONPlaceholder API</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◧</span>
+      <div>
+        <h1>Galería de imágenes</h1>
+        <p class="subtitle">Consumo de la API /photos — JSONPlaceholder</p>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Buscar por título o álbum...">
+      <select id="albumFilter">
+        <option value="">Todos los álbumes</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <p id="statusBar" class="status-bar">Cargando fotos...</p>
+    <section id="gallery" class="gallery"></section>
+    <div id="loadMoreWrap" class="load-more-wrap">
+      <button id="loadMoreBtn" class="load-more">Cargar más fotos</button>
+    </div>
+  </main>
+
+  <!-- Modal de detalle -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <button id="modalClose" class="modal-close" aria-label="Cerrar">&times;</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span id="modalAlbum" class="tag"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalId" class="meta"></p>
+        <a id="modalUrl" href="#" target="_blank" rel="noopener">Ver imagen en tamaño completo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

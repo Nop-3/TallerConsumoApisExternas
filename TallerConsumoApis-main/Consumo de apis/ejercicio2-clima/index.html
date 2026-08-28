@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscador de Clima | OpenWeatherMap API</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="wrap">
+    <h1>¿Qué clima hace en...?</h1>
+    <p class="lead">Escribe el nombre de una ciudad para consultar su temperatura actual.</p>
+
+    <form id="searchForm" class="search-form">
+      <input type="text" id="cityInput" placeholder="Ej: Medellín, Bogotá, Madrid..." autocomplete="off" required>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <details id="apiKeyBox" class="api-key-box">
+      <summary>Configurar API Key de OpenWeatherMap</summary>
+      <p>
+        Esta app necesita una API key gratuita para funcionar. Crea una cuenta en
+        <a href="https://openweathermap.org/api" target="_blank" rel="noopener">openweathermap.org/api</a>,
+        copia tu key y pégala aquí. Se guarda solo en tu navegador (localStorage).
+      </p>
+      <div class="api-key-row">
+        <input type="text" id="apiKeyInput" placeholder="Pega aquí tu API key">
+        <button id="saveKeyBtn" type="button">Guardar</button>
+      </div>
+      <p id="keyStatus" class="key-status"></p>
+    </details>
+
+    <section id="result" class="result hidden">
+      <div class="result-top">
+        <div>
+          <h2 id="cityName"></h2>
+          <p id="cityCountry" class="muted"></p>
+        </div>
+        <img id="weatherIcon" src="" alt="">
+      </div>
+
+      <div class="temp-row">
+        <span id="temp" class="temp"></span>
+        <span id="description" class="description"></span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <span class="detail-label">Sensación térmica</span>
+          <span id="feelsLike" class="detail-value"></span>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Humedad</span>
+          <span id="humidity" class="detail-value"></span>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Viento</span>
+          <span id="wind" class="detail-value"></span>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Mín. / Máx.</span>
+          <span id="minMax" class="detail-value"></span>
+        </div>
+      </div>
+    </section>
+
+    <p id="statusMsg" class="status-msg"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
